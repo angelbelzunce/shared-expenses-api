@@ -93,7 +93,7 @@ public class GroupServiceImpl implements GroupService {
         GroupMember groupMember = groupMemberRepository.findByGroupIdAndUserId(id, userId)
                 .orElseThrow(() -> new UserNotInGroupException(userId, id));
 
-        if (!groupMember.getUserRole().equals(UserRole.ADMIN)){
+        if (!groupMember.getUserRole().equals(UserRole.ADMIN)) {
             throw new UserIsNotAdminException(userId);
         }
 
@@ -114,7 +114,7 @@ public class GroupServiceImpl implements GroupService {
         GroupMember groupMember = groupMemberRepository.findByGroupIdAndUserId(id, userId)
                 .orElseThrow(() -> new UserNotInGroupException(userId, id));
 
-        if (!groupMember.getUserRole().equals(UserRole.ADMIN)){
+        if (!groupMember.getUserRole().equals(UserRole.ADMIN)) {
             throw new UserIsNotAdminException(userId);
         }
 
@@ -133,7 +133,7 @@ public class GroupServiceImpl implements GroupService {
 
         List<GroupMember> memberList = groupMemberRepository.findByGroupId(groupId);
 
-        if (memberList.size() == 1){
+        if (memberList.size() == 1) {
             delete(groupId, currentUserId);
             return;
         }
@@ -143,24 +143,38 @@ public class GroupServiceImpl implements GroupService {
                 .filter(member -> member.getUserRole().equals(UserRole.ADMIN))
                 .toList();
 
-        if (adminRoles.size() == 1 && groupMember.getUserRole().equals(UserRole.ADMIN)){
-            throw new AdminCannotLeaveGroupException();
+        GroupMember newAdmin = null;
+
+        if (adminRoles.size() == 1 && groupMember.getUserRole().equals(UserRole.ADMIN)) {
+
+            newAdmin = memberList.stream()
+                    .filter(members -> !members.getUser().getId().equals(currentUserId))
+                    .min(Comparator.comparing(GroupMember::getJoinedAt))
+                    .orElseThrow(RuntimeException::new); // TODO: Customize Exception
+
+            newAdmin.setUserRole(UserRole.ADMIN);
         }
 
-        if (group.getGroupOwner().getId().equals(currentUserId)){
+        if (group.getGroupOwner().getId().equals(currentUserId)) {
 
-            GroupMember nextOlderAdmin = adminRoles
-                    .stream()
-                    .filter(member -> !member.getUser().getId().equals(currentUserId))
-                    .min(Comparator.comparing(GroupMember::getJoinedAt))
-                    .orElseThrow(RuntimeException::new);
+            GroupMember nextOwner;
 
+            if (newAdmin != null){
+                nextOwner = newAdmin;
 
-            group.setGroupOwner(nextOlderAdmin.getUser());
+            } else {
+
+                nextOwner = adminRoles
+                        .stream()
+                        .filter(member -> !member.getUser().getId().equals(currentUserId))
+                        .min(Comparator.comparing(GroupMember::getJoinedAt))
+                        .orElseThrow(RuntimeException::new); // TODO: Customize Exception
+            }
+
+            group.setGroupOwner(nextOwner.getUser());
 
             groupRepository.save(group);
         }
-
 
 
         groupMemberRepository.delete(groupMember);
@@ -181,14 +195,14 @@ public class GroupServiceImpl implements GroupService {
         GroupMember newAdminMember = groupMemberRepository.findByGroupIdAndUserId(groupId, newAdminId)
                 .orElseThrow(() -> new UserNotInGroupException(newAdminId, groupId));
 
-        if (newAdminMember.getUserRole().equals(UserRole.ADMIN)){
+        if (newAdminMember.getUserRole().equals(UserRole.ADMIN)) {
             throw new UserIsAlreadyAdminException(newAdminId);
         }
 
         GroupMember currentAdmin = groupMemberRepository.findByGroupIdAndUserId(groupId, currentUserId)
                 .orElseThrow(() -> new UserNotInGroupException(currentUserId, groupId));
 
-        if (!currentAdmin.getUserRole().equals(UserRole.ADMIN)){
+        if (!currentAdmin.getUserRole().equals(UserRole.ADMIN)) {
             throw new UserIsNotAdminException(currentUserId);
         }
 
@@ -210,7 +224,7 @@ public class GroupServiceImpl implements GroupService {
         GroupMember currentAdmin = groupMemberRepository.findByGroupIdAndUserId(groupId, currentUserId)
                 .orElseThrow(() -> new UserNotInGroupException(currentUserId, groupId));
 
-        if (!currentAdmin.getUserRole().equals(UserRole.ADMIN)){
+        if (!currentAdmin.getUserRole().equals(UserRole.ADMIN)) {
             throw new UserIsNotAdminException(currentUserId);
         }
 
@@ -220,12 +234,12 @@ public class GroupServiceImpl implements GroupService {
         GroupMember oldAdminMember = groupMemberRepository.findByGroupIdAndUserId(groupId, oldAdminId)
                 .orElseThrow(() -> new UserNotInGroupException(oldAdminId, groupId));
 
-        if (group.getGroupOwner().getId().equals(oldAdminId)){
+        if (group.getGroupOwner().getId().equals(oldAdminId)) {
 
             throw new IsCreatorOrAdminException(group.getGroupOwner().getId());
         }
 
-        if (oldAdminMember.getUserRole().equals(UserRole.MEMBER)){
+        if (oldAdminMember.getUserRole().equals(UserRole.MEMBER)) {
             throw new MemberIsNotAdminException(oldAdminId);
         }
 

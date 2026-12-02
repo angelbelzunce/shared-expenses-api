@@ -32,13 +32,20 @@ public class UserController {
         return ResponseEntity.ok(shareService.findSharesByUserId(userId));
     }
 
+    @GetMapping("/{id}/groups")
+    public ResponseEntity<List<GroupResponse>> findGroups(@PathVariable Long id){
+        return ResponseEntity.ok(groupService.findGroupsByUserId(id));
+    }
+
     @PostMapping
     public ResponseEntity<UserResponse> create(@Valid @RequestBody UserRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(request));
     }
 
-    @GetMapping("/{id}/groups")
-    public ResponseEntity<List<GroupResponse>> findGroups(@PathVariable Long id){
-        return ResponseEntity.ok(groupService.findGroupsByUserId(id));
+    @PostMapping("/delete")
+    public ResponseEntity<Void> delete(@AuthenticationPrincipal Long userId){
+        userService.delete(userId);
+        return ResponseEntity.noContent().build();
     }
+
 }

@@ -197,13 +197,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
         return problemDetail;
     }
 
-    @ExceptionHandler(AdminCannotLeaveGroupException.class)
-    public ProblemDetail adminCannotLeaveGroup(AdminCannotLeaveGroupException ex) {
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
-        problemDetail.setTitle("Admin cannot leave the group");
-        return problemDetail;
-    }
-
     @ExceptionHandler(CreatorCannotLeavePaymentException.class)
     public ProblemDetail creatorCannotLeaveTheirOwnPayment(CreatorCannotLeavePaymentException ex){
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());

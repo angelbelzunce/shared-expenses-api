@@ -7,5 +7,6 @@ public interface UserService {
 
     UserResponse findById(Long id);
     UserResponse create(UserRequest request);
+    void delete(Long userID);
 
 }
