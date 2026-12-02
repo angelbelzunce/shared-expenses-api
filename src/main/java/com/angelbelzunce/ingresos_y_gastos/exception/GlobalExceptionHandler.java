@@ -56,6 +56,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
         return problemDetail;
     }
 
+    @ExceptionHandler(OtherUserDataException.class)
+    public ProblemDetail otherUserData(OtherUserDataException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+        problemDetail.setTitle("Cannot access another user's data");
+        return problemDetail;
+    }
+
     @ExceptionHandler(UserNotInGroupException.class)
     public ProblemDetail userNotInGroup(UserNotInGroupException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
@@ -197,13 +204,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
         return problemDetail;
     }
 
-    @ExceptionHandler(AdminCannotLeaveGroupException.class)
-    public ProblemDetail adminCannotLeaveGroup(AdminCannotLeaveGroupException ex) {
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
-        problemDetail.setTitle("Admin cannot leave the group");
-        return problemDetail;
-    }
-
     @ExceptionHandler(CreatorCannotLeavePaymentException.class)
     public ProblemDetail creatorCannotLeaveTheirOwnPayment(CreatorCannotLeavePaymentException ex){
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
@@ -216,6 +216,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
     public ProblemDetail userIsAlreadyAdmin(UserIsAlreadyAdminException ex){
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         problemDetail.setTitle("User is already ADMIN");
+        return problemDetail;
+    }
+
+    @ExceptionHandler(InvalidRefreshTokenException.class)
+    public ProblemDetail InvalidRefreshToken(InvalidRefreshTokenException ex){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+        problemDetail.setTitle("Invalid token");
         return problemDetail;
     }
 

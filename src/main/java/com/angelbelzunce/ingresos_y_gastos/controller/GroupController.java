@@ -25,15 +25,15 @@ public class GroupController {
     private final PaymentService paymentService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<GroupResponse> findById(@PathVariable Long id) {
+    public ResponseEntity<GroupResponse> findById(@PathVariable Long id, @AuthenticationPrincipal Long userId) {
 
-        return ResponseEntity.ok(groupService.findById(id));
+        return ResponseEntity.ok(groupService.findById(id, userId));
     }
 
     @GetMapping("/{id}/members")
-    public ResponseEntity<List<GroupMemberResponse>> findMembers(@PathVariable Long id) {
+    public ResponseEntity<List<GroupMemberResponse>> findMembers(@PathVariable Long id, @AuthenticationPrincipal Long userId) {
 
-        return ResponseEntity.ok(groupService.findMembers(id));
+        return ResponseEntity.ok(groupService.findMembers(id, userId));
     }
 
     @GetMapping("/{id}/payments")
