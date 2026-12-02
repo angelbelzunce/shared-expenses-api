@@ -8,8 +8,8 @@ import java.util.List;
 
 public interface GroupService {
 
-    GroupResponse findById(Long id);
-    List<GroupMemberResponse> findMembers(Long groupId);
+    GroupResponse findById(Long id, Long currentUserId);
+    List<GroupMemberResponse> findMembers(Long groupId, Long currentUserId);
     List<GroupResponse> findGroupsByUserId(Long userId);
     GroupResponse create(GroupRequest request, Long userId);
     GroupResponse update(Long id, GroupRequest request, Long userId);

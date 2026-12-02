@@ -32,15 +32,25 @@ public class GroupServiceImpl implements GroupService {
     private final GroupMemberMapper groupMemberMapper;
 
     @Override
-    public GroupResponse findById(Long id) {
-        return groupMapper.toResponse(groupRepository.findById(id)
-                .orElseThrow(() -> new GroupNotFoundException(id)));
+    public GroupResponse findById(Long id, Long currentUserId) {
+        Group group = groupRepository.findById(id)
+                .orElseThrow(() -> new GroupNotFoundException(id));
+
+        if (!groupMemberRepository.existsByGroupIdAndUserId(id, currentUserId)) {
+            throw new UserNotInGroupException(currentUserId, id);
+        }
+
+        return groupMapper.toResponse(group);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<GroupMemberResponse> findMembers(Long groupId) {
+    public List<GroupMemberResponse> findMembers(Long groupId, Long currentUserId) {
         groupRepository.findById(groupId).orElseThrow(() -> new GroupNotFoundException(groupId));
+
+        if (!groupMemberRepository.existsByGroupIdAndUserId(groupId, currentUserId)) {
+            throw new UserNotInGroupException(currentUserId, groupId);
+        }
 
         return groupMemberRepository.findByGroupId(groupId)
                 .stream()
