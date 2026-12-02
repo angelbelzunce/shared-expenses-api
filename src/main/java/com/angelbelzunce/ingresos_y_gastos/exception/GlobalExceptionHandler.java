@@ -212,6 +212,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
         return problemDetail;
     }
 
+    @ExceptionHandler(InvalidRefreshTokenException.class)
+    public ProblemDetail InvalidRefreshToken(InvalidRefreshTokenException ex){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+        problemDetail.setTitle("Invalid token");
+        return problemDetail;
+    }
+
     @ExceptionHandler(MemberIsNotAdminException.class)
     public ProblemDetail memberIsNotAdmin(MemberIsNotAdminException ex){
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());

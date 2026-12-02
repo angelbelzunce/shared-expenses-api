@@ -10,6 +10,7 @@ import com.angelbelzunce.ingresos_y_gastos.mapper.UserMapper;
 import com.angelbelzunce.ingresos_y_gastos.repository.GroupMemberRepository;
 import com.angelbelzunce.ingresos_y_gastos.repository.UserRepository;
 import com.angelbelzunce.ingresos_y_gastos.service.GroupService;
+import com.angelbelzunce.ingresos_y_gastos.service.RefreshTokenService;
 import com.angelbelzunce.ingresos_y_gastos.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,6 +29,7 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final GroupMemberRepository memberRepository;
     private final GroupService groupService;
+    private final RefreshTokenService refreshTokenService;
 
     @Override
     public UserResponse findById(Long id) {
@@ -65,12 +67,12 @@ public class UserServiceImpl implements UserService {
 
         }
 
+        refreshTokenService.deleteAllByUser(userId);
+
         user.setName("Unknown User");
         user.setEmail("deleted-" + userId + "@deleted.invalid");
         user.setPassword(passwordEncoder.encode(UUID.randomUUID().toString()));
 
         userRepository.save(user);
-
-
     }
 }
