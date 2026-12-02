@@ -56,6 +56,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
         return problemDetail;
     }
 
+    @ExceptionHandler(OtherUserDataException.class)
+    public ProblemDetail otherUserData(OtherUserDataException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+        problemDetail.setTitle("Cannot access another user's data");
+        return problemDetail;
+    }
+
     @ExceptionHandler(UserNotInGroupException.class)
     public ProblemDetail userNotInGroup(UserNotInGroupException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());

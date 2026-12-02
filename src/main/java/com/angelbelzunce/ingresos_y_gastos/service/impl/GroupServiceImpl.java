@@ -60,7 +60,12 @@ public class GroupServiceImpl implements GroupService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<GroupResponse> findGroupsByUserId(Long userId) {
+    public List<GroupResponse> findGroupsByUserId(Long userId, Long currentUserId) {
+        // A user's group list is private: only the user can read it
+        if (!userId.equals(currentUserId)) {
+            throw new OtherUserDataException(currentUserId, userId);
+        }
+
         userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException(userId));
 

@@ -10,7 +10,7 @@ public interface GroupService {
 
     GroupResponse findById(Long id, Long currentUserId);
     List<GroupMemberResponse> findMembers(Long groupId, Long currentUserId);
-    List<GroupResponse> findGroupsByUserId(Long userId);
+    List<GroupResponse> findGroupsByUserId(Long userId, Long currentUserId);
     GroupResponse create(GroupRequest request, Long userId);
     GroupResponse update(Long id, GroupRequest request, Long userId);
     void delete(Long id, Long userId);

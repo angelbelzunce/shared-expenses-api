@@ -32,9 +32,16 @@ public class UserServiceImpl implements UserService {
     private final RefreshTokenService refreshTokenService;
 
     @Override
-    public UserResponse findById(Long id) {
-        return userMapper.toResponse(userRepository.findById(id)
+    public UserResponse findById(Long id, Long currentUserId) {
+        UserResponse response = userMapper.toResponse(userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id)));
+
+        // The email is private: other users only see the id and the name
+        if (!id.equals(currentUserId)) {
+            return new UserResponse(response.id(), response.name(), null);
+        }
+
+        return response;
     }
 
     @Override

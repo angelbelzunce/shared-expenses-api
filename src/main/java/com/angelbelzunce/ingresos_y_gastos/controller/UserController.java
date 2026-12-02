@@ -23,8 +23,8 @@ public class UserController {
     private final PaymentShareService shareService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(userService.findById(id));
+    public ResponseEntity<UserResponse> findById(@PathVariable Long id, @AuthenticationPrincipal Long userId) {
+        return ResponseEntity.ok(userService.findById(id, userId));
     }
 
     @GetMapping("/me/shares")
@@ -33,8 +33,8 @@ public class UserController {
     }
 
     @GetMapping("/{id}/groups")
-    public ResponseEntity<List<GroupResponse>> findGroups(@PathVariable Long id){
-        return ResponseEntity.ok(groupService.findGroupsByUserId(id));
+    public ResponseEntity<List<GroupResponse>> findGroups(@PathVariable Long id, @AuthenticationPrincipal Long userId){
+        return ResponseEntity.ok(groupService.findGroupsByUserId(id, userId));
     }
 
     @PostMapping
