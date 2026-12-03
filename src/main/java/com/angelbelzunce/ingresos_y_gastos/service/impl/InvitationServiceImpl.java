@@ -76,6 +76,7 @@ public class InvitationServiceImpl implements InvitationService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<InvitationResponse> findMyPendingInvitations(Long userId) {
         return invitationRepository.findByInvitedUserIdAndInvitationStatus(userId, InvitationStatus.PENDING)
                 .stream()
@@ -108,6 +109,7 @@ public class InvitationServiceImpl implements InvitationService {
     }
 
     @Override
+    @Transactional
     public InvitationResponse reject(Long invitationId, Long userId) {
         Invitation invitation = invitationRepository.findById(invitationId)
                 .orElseThrow(() -> new InvitationNotFoundException(invitationId));

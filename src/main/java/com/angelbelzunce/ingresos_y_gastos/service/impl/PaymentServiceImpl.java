@@ -181,7 +181,7 @@ public class PaymentServiceImpl implements PaymentService {
         boolean isEquals = request.shareType().equals(ShareType.EQUALS);
 
         int shareUsers = request.shares().size() + 1;
-        BigDecimal equalsShareAmount = request.amount().divide(BigDecimal.valueOf(shareUsers), 2, RoundingMode.HALF_UP);
+        BigDecimal equalsShareAmount = request.amount().divide(BigDecimal.valueOf(shareUsers), 2, RoundingMode.DOWN);
 
         BigDecimal sharesTotal = BigDecimal.ZERO;
 
@@ -271,7 +271,7 @@ public class PaymentServiceImpl implements PaymentService {
 
             // Equal parts: calculate new share amount
             int shareUsers = shareList.size();
-            BigDecimal shareAmount = payment.getAmount().divide(BigDecimal.valueOf(shareUsers), 2, RoundingMode.HALF_UP);
+            BigDecimal shareAmount = payment.getAmount().divide(BigDecimal.valueOf(shareUsers), 2, RoundingMode.DOWN);
 
             BigDecimal amountShareCreator = payment.getAmount().subtract(shareAmount.multiply(BigDecimal.valueOf((shareUsers - 1))));
 

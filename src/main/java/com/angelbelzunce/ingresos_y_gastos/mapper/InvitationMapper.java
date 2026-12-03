@@ -11,6 +11,7 @@ public class InvitationMapper {
         return new InvitationResponse(
                 invitation.getId(),
                 invitation.getGroup().getId(),
+                invitation.getGroup().getName(),
                 invitation.getInvitedUser().getId(),
                 invitation.getInvitedBy().getId(),
                 invitation.getInvitationStatus(),
