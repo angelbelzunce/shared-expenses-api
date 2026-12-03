@@ -22,13 +22,13 @@ The backend of **Sharex**, an app to share expenses and income within a group: w
 - **Share workflow.** The person who owes marks their share as settled. The other side confirms it or rejects it, and can undo a confirmation. When every share is confirmed, the payment becomes `PAID` on its own. Each status change is saved in the payment's history: who did it, when, and from which status to which.
 - **Access rules.** Only members can see a group, its members and its payments. Only the people in a payment can act on its shares. Only the creator of a payment or a group admin can edit or delete it, and not after someone has settled their share.
 
-## Demo
-
-https://github.com/user-attachments/assets/da6ac1ef-feff-407d-8497-56439a5466cc
-
 ## Tech stack
 
 Java 21, Spring Boot 4, Maven, Spring Web, Spring Data JPA, Spring Security, JWT (JJWT), BCrypt, Jakarta Validation, springdoc-openapi (Swagger UI), PostgreSQL, Flyway, JUnit 5, Mockito, Docker and GitHub Actions. Deployed on Render, with the database on Neon.
+
+## Demo
+
+https://github.com/user-attachments/assets/da6ac1ef-feff-407d-8497-56439a5466cc
 
 ## How to run it
 
