@@ -24,7 +24,7 @@ El backend de **Sharex**, una app para compartir gastos e ingresos dentro de un 
 
 ## Demo
 
-https://github.com/user-attachments/assets/22b42da9-e684-40d4-9555-9da6d9e1334f
+https://github.com/user-attachments/assets/da6ac1ef-feff-407d-8497-56439a5466cc
 
 ## Tecnologías
 
