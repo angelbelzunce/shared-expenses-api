@@ -22,6 +22,10 @@ El backend de **Sharex**, una app para compartir gastos e ingresos dentro de un 
 - **Ciclo de las partes.** Quien debe marca su parte como saldada. La otra parte la confirma o la rechaza, y puede deshacer una confirmación. Cuando todas las partes están confirmadas, el pago pasa solo a `PAID`. Cada cambio de estado se guarda en el historial del pago: quién lo hizo, cuándo, y de qué estado a cuál.
 - **Reglas de acceso.** Solo los miembros pueden ver un grupo, sus miembros y sus pagos. Solo quienes participan en un pago pueden actuar sobre sus partes. Solo el creador de un pago o un administrador del grupo pueden editarlo o borrarlo, y no después de que alguien haya saldado su parte.
 
+## Demo
+
+https://github.com/user-attachments/assets/22b42da9-e684-40d4-9555-9da6d9e1334f
+
 ## Tecnologías
 
 Java 21, Spring Boot 4, Maven, Spring Web, Spring Data JPA, Spring Security, JWT (JJWT), BCrypt, Jakarta Validation, springdoc-openapi (Swagger UI), PostgreSQL, Flyway, JUnit 5, Mockito, Docker y GitHub Actions. Desplegado en Render, con la base de datos en Neon.
