@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 public record InvitationResponse(
         Long id,
         Long groupId,
+        String groupName,
         Long invitedUserId,
         Long invitedById,
         InvitationStatus invitationStatus,
