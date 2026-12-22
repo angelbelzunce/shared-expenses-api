@@ -33,9 +33,9 @@ public class PaymentShareServiceImpl implements PaymentShareService {
     private final ShareHistoryService historyService;
 
     @Override
-    public List<PaymentShareResponse> findByPaymentId(Long paymentId) {
+    public List<PaymentShareResponse> findByPaymentId(Long paymentId, Long currentUserId) {
 
-        paymentRepository.findById(paymentId).orElseThrow(() -> new PaymentNotFoundException(paymentId));
+        getPaymentForParticipant(paymentId, currentUserId);
 
         return paymentShareRepository.findByPaymentId(paymentId)
                 .stream()
@@ -54,8 +54,8 @@ public class PaymentShareServiceImpl implements PaymentShareService {
     }
 
     @Override
-    public PaymentShareResponse findByPaymentIdAndUserId(Long paymentId, Long userId) {
-        paymentRepository.findById(paymentId).orElseThrow(() -> new PaymentNotFoundException(paymentId));
+    public PaymentShareResponse findByPaymentIdAndUserId(Long paymentId, Long userId, Long currentUserId) {
+        getPaymentForParticipant(paymentId, currentUserId);
         userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
 
         return paymentShareMapper.toResponse(paymentShareRepository.findByPaymentIdAndUserId(paymentId, userId)

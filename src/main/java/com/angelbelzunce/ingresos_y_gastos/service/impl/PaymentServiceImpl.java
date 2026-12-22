@@ -36,9 +36,15 @@ public class PaymentServiceImpl implements PaymentService {
     private final PaymentMapper paymentMapper;
 
     @Override
-    public PaymentResponse findById(Long id) {
-        return paymentMapper.toResponse(paymentRepository.findById(id)
-                .orElseThrow(() -> new PaymentNotFoundException(id)));
+    public PaymentResponse findById(Long id, Long currentUserId) {
+        Payment payment = paymentRepository.findById(id)
+                .orElseThrow(() -> new PaymentNotFoundException(id));
+
+        if (!shareRepository.existsByPaymentIdAndUserId(id, currentUserId)) {
+            throw new UserNotInPaymentException(currentUserId, id);
+        }
+
+        return paymentMapper.toResponse(payment);
     }
 
     @Override

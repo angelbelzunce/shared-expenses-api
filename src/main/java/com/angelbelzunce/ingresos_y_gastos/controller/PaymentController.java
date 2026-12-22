@@ -23,8 +23,8 @@ public class PaymentController {
     private final ShareHistoryService historyService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<PaymentResponse> findById(@PathVariable Long id){
-        return ResponseEntity.ok(paymentService.findById(id));
+    public ResponseEntity<PaymentResponse> findById(@PathVariable Long id, @AuthenticationPrincipal Long userId){
+        return ResponseEntity.ok(paymentService.findById(id, userId));
     }
 
     @GetMapping("/{paymentId}/history")
