@@ -18,17 +18,19 @@ public class PaymentShareController {
     private final PaymentShareService paymentShareService;
 
     @GetMapping
-    public ResponseEntity<List<PaymentShareResponse>> findByPaymentId(@PathVariable Long paymentId) {
+    public ResponseEntity<List<PaymentShareResponse>> findByPaymentId(@PathVariable Long paymentId,
+                                                                      @AuthenticationPrincipal Long currentUserId) {
 
-        return ResponseEntity.ok(paymentShareService.findByPaymentId(paymentId));
+        return ResponseEntity.ok(paymentShareService.findByPaymentId(paymentId, currentUserId));
 
     }
 
     @GetMapping("/{ownerId}")
     public ResponseEntity<PaymentShareResponse> findByPaymentIdAndUserId(@PathVariable Long paymentId,
-                                                                         @PathVariable Long ownerId) {
+                                                                         @PathVariable Long ownerId,
+                                                                         @AuthenticationPrincipal Long currentUserId) {
 
-        return ResponseEntity.ok(paymentShareService.findByPaymentIdAndUserId(paymentId, ownerId));
+        return ResponseEntity.ok(paymentShareService.findByPaymentIdAndUserId(paymentId, ownerId, currentUserId));
     }
 
     @PatchMapping("/{shareUserId}/settle")

@@ -9,9 +9,9 @@ public interface PaymentShareService {
 
     List<UserShareResponse> findSharesByUserId(Long userId);
 
-    List<PaymentShareResponse> findByPaymentId(Long paymentId);
+    List<PaymentShareResponse> findByPaymentId(Long paymentId, Long currentUserId);
 
-    PaymentShareResponse findByPaymentIdAndUserId(Long paymentId, Long userId);
+    PaymentShareResponse findByPaymentIdAndUserId(Long paymentId, Long userId, Long currentUserId);
 
     PaymentShareResponse settle(Long paymentId, Long shareUserId, Long currentUserId);
 

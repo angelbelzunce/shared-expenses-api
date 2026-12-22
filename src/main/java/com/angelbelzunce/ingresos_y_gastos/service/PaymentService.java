@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface PaymentService {
 
-    PaymentResponse findById(Long id);
+    PaymentResponse findById(Long id, Long currentUserId);
     List<PaymentResponse> findPaymentsByGroup(Long groupId, Long userId, PaymentStatus paymentStatus);
     PaymentResponse create(PaymentRequest request, Long userId);
     PaymentResponse update(Long id, Long userId, PaymentRequest request);
